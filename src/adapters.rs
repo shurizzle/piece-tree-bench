@@ -14,8 +14,8 @@ pub trait Buffer: Clone {
     fn line_to_byte(&self, line: usize) -> usize;
     fn byte_to_line(&self, byte: usize) -> usize;
     fn insert(&mut self, byte: usize, s: &str);
-    /// Insert when the previous version stays alive (undo-like). Only piece-tree has a persistent
-    /// variant apart from its in-place one; the other libraries mutate in place either way.
+    /// Insert when the previous version stays alive (undo-like): the caller clones first, so this
+    /// is `insert` for every library (piece-tree had a persistent variant before D21).
     fn insert_kept(&mut self, byte: usize, s: &str) {
         self.insert(byte, s);
     }
@@ -59,16 +59,13 @@ impl Buffer for piece_tree::Text {
     fn byte_to_line(&self, byte: usize) -> usize {
         self.offset_to_line(byte)
     }
-    // The in-place API of a `&mut` value, like the other libraries' (D19 and its successor): nodes
-    // nobody else owns are edited where they are, shared ones are cloned.
+    // The in-place API of a `&mut` value, like the other libraries' (D19, D20, D21): nodes nobody
+    // else owns are edited where they are, shared ones are cloned. A kept version is a `clone()`.
     fn insert(&mut self, byte: usize, s: &str) {
-        piece_tree::Text::insert_mut(self, byte, s);
-    }
-    fn insert_kept(&mut self, byte: usize, s: &str) {
-        *self = piece_tree::Text::insert(self, byte, s);
+        piece_tree::Text::insert(self, byte, s);
     }
     fn delete(&mut self, range: Range<usize>) {
-        piece_tree::Text::delete_mut(self, range);
+        piece_tree::Text::delete(self, range);
     }
     fn line_len(&self, line: usize) -> usize {
         self.line(line).len()

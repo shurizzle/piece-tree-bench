@@ -12,6 +12,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "arrayvec"
+version = "0.7.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
+
+[[package]]
 name = "byteorder"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -123,8 +129,9 @@ dependencies = [
 [[package]]
 name = "piece-tree"
 version = "0.1.0"
-source = "git+https://github.com/shurizzle/piece-tree#bc6a0d23f433e8d8f331b99273a65221407168af"
+source = "git+https://github.com/shurizzle/piece-tree#ba08bd90ca4b65ea3c0cd49b27e88919fb5d8e96"
 dependencies = [
+ "arrayvec",
  "memchr",
  "regex-cursor",
  "str_indices",

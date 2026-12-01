@@ -34,7 +34,7 @@ fn main() {
         let mut t = base.clone();
         for _ in 0..1000 {
             let off = t.line_to_offset(rng.below(t.line_count() - 1)) + 4;
-            t.insert_mut(off, "paste\n");
+            t.insert(off, "paste\n");
         }
         black_box(t);
     });
@@ -42,10 +42,10 @@ fn main() {
         let mut t = base.clone();
         for _ in 0..1000 {
             let off = t.line_to_offset(rng.below(t.line_count()));
-            t.insert_mut(off, "edit\n");
+            t.insert(off, "edit\n");
             let line = rng.below(t.line_count() - 1);
             let r = t.line_to_offset(line)..t.line_to_offset(line + 1);
-            t.delete_mut(r);
+            t.delete(r);
         }
         black_box(t);
     });
@@ -53,20 +53,20 @@ fn main() {
         let mut t = small.clone();
         let start = t.line_to_offset(t.line_count() / 2);
         for (i, off) in (start..start + 10_000).enumerate() {
-            t.insert_mut(off, if i % 40 == 39 { "\n" } else { "x" });
+            t.insert(off, if i % 40 == 39 { "\n" } else { "x" });
         }
         black_box(t);
     });
     let start = small.line_to_offset(small.line_count() / 2);
     let mut typed = small.clone();
     for (i, off) in (start..start + 10_000).enumerate() {
-        typed = typed.insert(off, if i % 40 == 39 { "\n" } else { "x" });
+        typed.insert(off, if i % 40 == 39 { "\n" } else { "x" });
     }
     let end = start + 10_000;
     let backspace = best(60, 10_000, |_| {
         let mut t = typed.clone();
         for off in (end - 10_000..end).rev() {
-            t.delete_mut(off..off + 1);
+            t.delete(off..off + 1);
         }
         black_box(t);
     });

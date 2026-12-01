@@ -38,7 +38,7 @@ fn main() {
                 for i in 0..reps {
                     let k = i % 64;
                     let off = t.floor_char_boundary(offs[k] % t.len());
-                    t = t.insert(off, &pastes[k]);
+                    t.insert(off, &pastes[k]);
                 }
                 black_box(&t);
                 t0.elapsed().as_secs_f64() / reps as f64

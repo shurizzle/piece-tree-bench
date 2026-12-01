@@ -44,10 +44,9 @@ code placement alone. Treat differences under ~10% as unproven and prefer altern
 
 ## Other programs
 
-- `examples/`: scratch programs used by the piece-tree benchmark notes: `edits.rs` / `edits_mut.rs` (tight A/B of the
-  edit paths, persistent and in-place API), `batch.rs` (`apply_edits`), `load.rs`, `paste.rs`, `chars.rs`,
-  `typing_mut.rs`, `typing_loop.rs` (a long loop to attach `sample` to), `nl.rs` and `swar.rs` (newline scan
-  prototypes). They use piece-tree only.
+- `examples/`: scratch programs used by the piece-tree benchmark notes: `edits_mut.rs` (tight A/B of the
+  edit paths, in place: a kept version is a `clone()`), `batch.rs` (`apply_edits`), `load.rs`, `paste.rs`,
+  `chars.rs`, `nl.rs` and `swar.rs` (newline scan prototypes). They use piece-tree only.
 - `w1proto/`: a standalone crate (own `Cargo.toml`) with the throwaway prototypes behind the wide-leaf and in-place
   estimates (`cargo run --release -- inplace`).
 - `vendor/`: Zed's `sum_tree` and `rope` at commit `77228009dd267dcf8ab9a20eef5802b2a8ea4afa`, tests and tracing

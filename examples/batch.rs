@@ -37,8 +37,8 @@ fn make_edits(t: &Text, k: usize, lo: usize, hi: usize, seed: u64) -> Vec<(Range
 fn sequential(t: &Text, edits: &[(Range<usize>, &str)]) -> Text {
     let mut t = t.clone();
     for (r, s) in edits.iter().rev() {
-        if !r.is_empty() { t = t.delete(r.clone()); }
-        if !s.is_empty() { t = t.insert(r.start, s); }
+        if !r.is_empty() { t.delete(r.clone()); }
+        if !s.is_empty() { t.insert(r.start, s); }
     }
     t
 }
@@ -50,9 +50,9 @@ fn main() {
     let mut r = Rng(1);
     for _ in 0..1500 {
         let off = frag.line_to_offset(r.below(frag.line_count()));
-        frag = frag.insert(off, "edit\n");
+        frag.insert(off, "edit\n");
         let line = r.below(frag.line_count() - 1);
-        frag = frag.delete(frag.line_to_offset(line)..frag.line_to_offset(line + 1));
+        frag.delete(frag.line_to_offset(line)..frag.line_to_offset(line + 1));
     }
     println!("pieces: base {}, fragmented {}", base.chunks().count(), frag.chunks().count());
     println!("{:<34} {:>6} {:>14} {:>14} {:>8}", "shape", "k", "sequential ns/e", "apply_edits ns/e", "speedup");
